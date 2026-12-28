@@ -80,29 +80,32 @@ require('mason-lspconfig').setup({
       }
     })
     vim.lsp.enable("lua_ls")
-  end,
-  ["rust_analyzer"] = function()
-    vim.lsp.config("rust_analyzer", {
-      settings = {
-        ["rust-analyzer"] = {
-          cargo = {
-            --features = {
-            --  -- Kind of annoying, but we need to hard-code the features that
-            --  -- rust-analyzer will acknowledge as enabled across all projects.
-            --  --
-            --  -- If this gets unsustainable, it seems doable to read from some
-            --  -- config file on startup per-project, but this is fine for now.
-            --  "list",
-            --  "features",
-            --  "here",
-            --}
-          }
-        }
-      }
-    })
-    vim.lsp.enable("rust_analyzer")
   end
 })
+
+-- mason-lspconfig v2 automatically enables installed servers and no longer runs
+-- the legacy handler table above. Configure Rust explicitly so it uses the
+-- rustup-managed binary rather than Mason's stale standalone binary.
+vim.lsp.config("rust_analyzer", {
+  cmd = { vim.fn.expand("~/.cargo/bin/rust-analyzer") },
+  settings = {
+    ["rust-analyzer"] = {
+      cargo = {
+        --features = {
+        --  -- Kind of annoying, but we need to hard-code the features that
+        --  -- rust-analyzer will acknowledge as enabled across all projects.
+        --  --
+        --  -- If this gets unsustainable, it seems doable to read from some
+        --  -- config file on startup per-project, but this is fine for now.
+        --  "list",
+        --  "features",
+        --  "here",
+        --}
+      }
+    }
+  }
+})
+vim.lsp.enable("rust_analyzer")
 
 -- Auto-format on save for Zig
 vim.api.nvim_create_autocmd('BufWritePre', {
