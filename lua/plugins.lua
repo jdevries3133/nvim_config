@@ -36,7 +36,7 @@ Plug('tpope/vim-surround')
 Plug('williamboman/mason-lspconfig.nvim')
 Plug('williamboman/mason.nvim')
 Plug('wuelnerdotexe/vim-astro')
-Plug('jdevries3133/oc-snack.nvim')
+Plug('/Users/johndevries/repos/oc-snack.nvim')
 
 -- colorschemes
 Plug('NLKNguyen/papercolor-theme')

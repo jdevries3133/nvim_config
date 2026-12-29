@@ -7,6 +7,54 @@ oc.setup({
   session = {
     scope = "directory",
   },
+  hooks = {
+    after_zoing = function(ctx)
+      local function tmux_slug(value)
+        return (tostring(value or ""):lower():gsub("[^a-z]+", "-"):gsub("^%-+", ""):gsub("%-+$", ""))
+      end
+
+      local tmux_name = tmux_slug(ctx.title)
+      if tmux_name == "" then
+        tmux_name = "zoing-" .. tmux_slug(ctx.session_id):sub(-6)
+        tmux_name = tmux_name:gsub("%-+$", "")
+        if tmux_name == "zoing-" or tmux_name == "zoing" then
+          tmux_name = "zoing"
+        end
+      end
+      local bind_cmd = string.format(
+        "lua local oc = require('oc-snack'); oc.set_current_session({ id = %s }); oc.view()",
+        vim.json.encode(ctx.session_id)
+      )
+      local shell = vim.env.SHELL or vim.o.shell
+      local nvim_cmd = string.format("nvim -c %s", vim.fn.shellescape(bind_cmd))
+      -- Keep an interactive shell in the session after nvim exits.
+      local tmux_cmd = string.format("%s; exec %s -i", nvim_cmd, vim.fn.shellescape(shell))
+
+      vim.system({
+        "tmux",
+        "new-session",
+        "-d",
+        "-s",
+        tmux_name,
+        "-c",
+        ctx.directory,
+        tmux_cmd,
+      }, { text = true }, function(result)
+        vim.schedule(function()
+          if result.code ~= 0 then
+            vim.notify(
+              "zoing tmux failed: " .. tostring(result.stderr or ""),
+              vim.log.levels.ERROR
+            )
+            return
+          end
+          vim.notify(
+            ("zoing in %s (tmux attach -t %s)"):format(ctx.directory, tmux_name)
+          )
+        end)
+      end)
+    end,
+  },
 })
 
 -- Keymaps are intentionally not installed by the plugin; set them yourself.
