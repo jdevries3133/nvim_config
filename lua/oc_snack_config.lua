@@ -29,3 +29,7 @@ end, { desc = "OpenCode: new session" })
 apply_shortcut("n", shortcuts.opencode_open_web, function()
   oc.open_web()
 end, { desc = "OpenCode: open web client" })
+
+apply_shortcut("n", shortcuts.opencode_view, function()
+  oc.view()
+end, { desc = "OpenCode: view session timeline" })
