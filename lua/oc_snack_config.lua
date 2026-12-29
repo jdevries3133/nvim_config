@@ -33,3 +33,7 @@ end, { desc = "OpenCode: open web client" })
 apply_shortcut("n", shortcuts.opencode_view, function()
   oc.view()
 end, { desc = "OpenCode: view session timeline" })
+
+apply_shortcut("n", shortcuts.opencode_zoing, function()
+  oc.zoing()
+end, { desc = "OpenCode: zoing (new worktree session)" })

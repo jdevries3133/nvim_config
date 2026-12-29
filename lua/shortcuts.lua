@@ -55,6 +55,7 @@ M.my_custom_shortcuts = {
   opencode_new_session = '<leader>an',
   opencode_open_web = '<leader>ao',
   opencode_view = '<leader>av',
+  opencode_zoing = '<leader>az',
   telescope_buffers = '<leader>tb',
   telescope_colorscheme = '<leader>tc',
   telescope_find_files = '<leader>tf',
